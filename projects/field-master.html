@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field Master Crop Duster | Favour Olajide</title>
+  <meta name="description" content="Conceptual design and 6-DOF Simulink flight simulation of an agricultural aircraft for MMAE 414 Aircraft Design at Illinois Tech.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="../index.html#home">FO<span>.</span></a>
+    <nav>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero">
+      <a class="text-link back-link" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <p class="eyebrow">MMAE 414 · Aircraft Design · Group 1</p>
+      <h1>The Field Master: a crop duster built to work hard and low.</h1>
+      <p class="intro">Agricultural aircraft fly close to the ground, carry heavy loads, take off from short unpaved strips and land many times a day. We took the Field Master from conceptual sizing through an XFLR5 aerodynamic model to a full six-degree-of-freedom MATLAB Simulink flight simulation.</p>
+      <ul class="tag-row">
+        <li>MATLAB / Simulink</li>
+        <li>XFLR5</li>
+        <li>Structural loads</li>
+        <li>Stability and control</li>
+        <li>PID control</li>
+        <li>Risk analysis</li>
+      </ul>
+    </section>
+
+    <img class="feature-image zoomable" src="../img/projects/fieldmaster-drawing.jpg" alt="Conceptual three-view drawing of the Field Master crop duster, 38.5 ft long with a 65.45 ft wingspan" style="background-color: #fff; object-fit: contain;">
+
+    <section class="section">
+      <div class="stat-row">
+        <div class="stat"><span class="stat-value" data-count="133" data-suffix=" kt">0</span><span class="stat-label">Top speed</span></div>
+        <div class="stat"><span class="stat-value" data-count="8000" data-suffix=" lb">0</span><span class="stat-label">Product carried (960 gallons)</span></div>
+        <div class="stat"><span class="stat-value" data-count="1015" data-suffix=" ft">0</span><span class="stat-label">Fully loaded takeoff over a 50 ft obstacle (1,500 ft allowed)</span></div>
+        <div class="stat"><span class="stat-value" data-count="18000" data-suffix=" ft">0</span><span class="stat-label">Engine-out glide from 5,000 ft</span></div>
+      </div>
+    </section>
+
+    <section class="section about reveal">
+      <div class="section-heading">
+        <p class="eyebrow">My role</p>
+        <h2>Structural lead and aerodynamics deputy.</h2>
+      </div>
+      <div class="role-box">
+        <div>
+          <p class="panel-note">On a five-person team where everyone led one discipline and backed up another, I owned the structural side of the design.</p>
+          <ul>
+            <li>Wrote the aircraft design overview: aspect ratio trade, fuselage sizing with Raymer's method, and the conceptual three-view drawing</li>
+            <li>Built the V-n diagram that sets the aircraft's structural load limits (explore it below)</li>
+            <li>Backed up the aerodynamics lead on the XFLR5 and stability work</li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Group 1</p>
+          <ul>
+            <li>Lucas Loang: team lead, cost deputy</li>
+            <li>Cameron Hoober: propulsion lead, deputy team lead</li>
+            <li>Ahmed Ahmed: aerodynamics lead, propulsion deputy</li>
+            <li>Alan Golubitsky: cost lead, structures deputy</li>
+            <li>Favour Olajide: structures lead, aerodynamics deputy</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 1: V-n diagram -->
+    <section class="section dark-section reveal" id="vn">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive · V-n diagram</p>
+        <h2>How hard can it pull at each speed?</h2>
+        <p>The V-n diagram shows the load factors the airframe can safely take. Below the maneuvering speed the wing stalls before the structure is overloaded; above it, the structure sets the limit. Hover over the chart or drag the slider.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-layout">
+          <div class="panel-main">
+            <canvas class="chart" id="vn-canvas" aria-label="V-n diagram: load factor versus equivalent airspeed"></canvas>
+          </div>
+          <div class="panel-side">
+            <div class="control">
+              <label for="vn-speed">Equivalent airspeed <output id="vn-speed-out">100 kt</output></label>
+              <input type="range" id="vn-speed" min="0" max="164" step="1" value="100">
+            </div>
+            <ul class="readout">
+              <li>Max positive load factor <strong id="vn-pos">–</strong></li>
+              <li>Max negative load factor <strong id="vn-neg">–</strong></li>
+              <li>What sets the limit <strong id="vn-limit">–</strong></li>
+              <li>Steepest level turn <strong id="vn-bank">–</strong></li>
+            </ul>
+            <p class="panel-note">Design weight 18,115 lb. Limits: n = +2.95 and −1.18. Key speeds: stall 65 kt, maneuvering 111.8 kt, cruise 131.1 kt, dive 163.9 kt. The steepest level turn comes from n = 1 / cos(bank angle), which is why tight crop-dusting turnarounds need speed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 2: flight test tabs -->
+    <section class="section reveal" id="flight">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive · Simulink flight tests</p>
+        <h2>Flying the whole mission in simulation.</h2>
+        <p class="panel-note">We built a full 6-DOF Simulink model with closed-loop PID autopilots, first tuned with the Cohen-Coon method and then by hand. Then we flew every part of a working day. Pick a flight phase.</p>
+      </div>
+      <div class="chip-row" data-tab-group id="flight-tabs">
+        <button class="chip is-active" data-tab="ph-hold" type="button" aria-selected="true">Hold pattern</button>
+        <button class="chip" data-tab="ph-climb" type="button" aria-selected="false">Takeoff and climb</button>
+        <button class="chip" data-tab="ph-glide" type="button" aria-selected="false">Engine-out glide</button>
+        <button class="chip" data-tab="ph-landing" type="button" aria-selected="false">Landing</button>
+      </div>
+
+      <div class="tab-pane is-active" id="ph-hold">
+        <div class="panel">
+          <div class="panel-layout">
+            <div class="panel-main">
+              <canvas class="chart" id="hold-canvas" aria-label="Animated top view of the racetrack hold pattern"></canvas>
+            </div>
+            <div class="panel-side">
+              <ul class="readout">
+                <li>Phase <strong id="hold-phase">–</strong></li>
+                <li>Time <strong id="hold-time">–</strong></li>
+                <li>Heading <strong id="hold-heading">–</strong></li>
+                <li>Speed <strong>133 kt</strong></li>
+                <li>Turn rate <strong>3°/s (180° in 60 s)</strong></li>
+                <li>Altitude hold <strong class="pass">3,500 ± 50 ft met</strong></li>
+              </ul>
+              <p class="panel-note">A one-minute 180° left turn, a one-minute straight leg, repeated to fly a capsule shape. The first altitude dip stayed under 50 ft and then settled.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-images" style="margin-top: 20px;">
+          <figure><img class="zoomable" src="../img/projects/fieldmaster-hold-top.jpg" alt="Simulink top view of the hold pattern"><figcaption>Simulink output, top view</figcaption></figure>
+          <figure><img class="zoomable" src="../img/projects/fieldmaster-hold-side.jpg" alt="Simulink side view of altitude during the hold"><figcaption>Simulink output, altitude</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="ph-climb">
+        <ul class="readout">
+          <li>Climb rate <strong>290 ft/min</strong></li>
+          <li>Time to climb the first 50 ft <strong>~10 s</strong></li>
+          <li>Takeoff distance over 50 ft, fully loaded <strong class="pass">1,015 ft (1,500 ft allowed)</strong></li>
+          <li>Level flight <strong>Statically stable</strong></li>
+        </ul>
+        <div class="tab-images" style="margin-top: 20px;">
+          <figure><img class="zoomable" src="../img/projects/fieldmaster-climb.jpg" alt="Desired and actual climb flight path"><figcaption>Desired (black) vs actual (blue) path: level flight, climb to 3,500 ft, level flight</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="ph-glide">
+        <ul class="readout">
+          <li>Start <strong>5,000 ft at 133 kt, zero thrust</strong></li>
+          <li>Glide L/D in Simulink <strong>~13.5</strong></li>
+          <li>L/D predicted by XFLR5 at trim <strong>~26</strong></li>
+          <li>Trim angle of attack <strong>0.53°</strong></li>
+        </ul>
+        <p class="panel-note" style="margin-top: 18px;">Why the gap? XFLR5 gives a clean, steady number. The Simulink run includes control-surface deflections, phugoid oscillations and the full mass and inertia of the aircraft. The lower value means the simulation behaves realistically.</p>
+        <div class="tab-images">
+          <figure><img class="zoomable" src="../img/projects/fieldmaster-glide.jpg" alt="Altitude versus distance during the engine-out glide"><figcaption>Altitude vs distance during the glide</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="ph-landing">
+        <ul class="readout">
+          <li>Pattern entry <strong>45° to downwind at 2,000 ft</strong></li>
+          <li>Descent to 1,000 ft <strong>1,000 ft/min, then shallower</strong></li>
+          <li>Turns <strong>Base and final, both left</strong></li>
+          <li>Bank angle <strong class="pass">Stayed under the 60° limit</strong></li>
+        </ul>
+        <div class="tab-images" style="margin-top: 20px;">
+          <figure><img class="zoomable" src="../img/projects/fieldmaster-landing-side.jpg" alt="Side view of the landing approach"><figcaption>Side view of the approach</figcaption></figure>
+          <figure><img class="zoomable" src="../img/projects/fieldmaster-landing-top.jpg" alt="Top view of the landing pattern"><figcaption>Top view of the pattern</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="tab-images" style="margin-top: 28px;">
+        <figure><img class="zoomable" src="../img/projects/fieldmaster-simulink.jpg" alt="Full six-degree-of-freedom Simulink model block diagram"><figcaption>The full 6-DOF Simulink model, with roll, altitude, yaw and phugoid damping loops. Click to enlarge.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Interactive 3: spray system stepper -->
+    <section class="section about reveal" id="spray">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive · Spray system</p>
+        <h2>Follow the product from hose to field.</h2>
+        <p class="panel-note">Our spray system is based on the Air Tractor 502's, reinforced and scaled to Air Tractor 802 proportions. Step through how it works.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-layout">
+          <div class="panel-main">
+            <div class="stepper-nav" id="spray-nav"></div>
+            <div class="stepper-body">
+              <p class="eyebrow" id="spray-kicker"></p>
+              <h3 id="spray-title"></h3>
+              <p class="panel-note" id="spray-text"></p>
+            </div>
+            <div class="chip-row">
+              <button class="chip" id="spray-prev" type="button">← Back</button>
+              <button class="chip is-active" id="spray-next" type="button">Next →</button>
+            </div>
+          </div>
+          <div class="panel-side">
+            <img class="zoomable" src="../img/projects/fieldmaster-spray-diagram.jpg" alt="Diagram of a crop duster spray system: hopper, pump, boom valve, flow meter and spray boom" style="width: 100%; border: 1px solid var(--line);">
+            <figcaption>Spray system layout. Click to enlarge.</figcaption>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4: risk matrix -->
+    <section class="section reveal" id="risk">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive · Risk assessment</p>
+        <h2>34 hazards, mapped.</h2>
+        <p class="panel-note">We graded every hazard from preflight to ferry flights by probability (A, frequent, to E, improbable) and severity (1, catastrophic, to 4, negligible), using DoD, NASA and US Air Force guidelines. Click a square to see its hazards and how we planned to control them.</p>
+      </div>
+      <div class="panel">
+        <div class="risk-grid" id="risk-grid"></div>
+        <div class="risk-detail" id="risk-detail"></div>
+      </div>
+    </section>
+
+    <section class="section about">
+      <div class="next-project">
+        <div>
+          <p class="eyebrow">Next project</p>
+          <h2 style="margin-bottom: 0;">Active noise control in a duct</h2>
+        </div>
+        <a class="button" href="anc-duct.html">View project <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Favour Olajide</p>
+    <p>Field Master · Illinois Tech MMAE 414</p>
+  </footer>
+
+  <script src="../js/project-common.js"></script>
+  <script src="../js/field-master.js"></script>
+</body>
+</html>
