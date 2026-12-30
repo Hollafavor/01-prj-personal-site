@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Noise Control in a Duct | Favour Olajide</title>
+  <meta name="description" content="Modeling an acoustic duct with a Helmholtz resonator as a mass-spring-damper and designing a PID controller to cancel noise.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="../index.html#home">FO<span>.</span></a>
+    <nav>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero">
+      <a class="text-link back-link" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <p class="eyebrow">Systems Analysis and Controls · Final project</p>
+      <h1>Cancelling noise in a duct with a PID controller.</h1>
+      <p class="intro">An acoustic duct with a Helmholtz resonator and a speaker, the same idea behind quieter engine nacelles and noise-cancelling headphones. The goal: zero pressure at the downstream microphone. We turned the acoustics into a mass-spring-damper model, then designed a controller that cancels a disturbance faster than your ear can notice it.</p>
+      <ul class="tag-row">
+        <li>Control systems</li>
+        <li>PID design</li>
+        <li>Pole placement</li>
+        <li>Root locus</li>
+        <li>Bode analysis</li>
+        <li>Acoustics</li>
+      </ul>
+    </section>
+
+    <section class="section about">
+      <div class="stat-row">
+        <div class="stat"><span class="stat-value" data-count="1250" data-suffix=" rad/s">0</span><span class="stat-label">Resonance of the base system</span></div>
+        <div class="stat"><span class="stat-value" data-count="55.9" data-decimals="1" data-suffix="%">0</span><span class="stat-label">Overshoot with no control</span></div>
+        <div class="stat"><span class="stat-value" data-count="100" data-prefix="&lt; " data-suffix=" ms">0</span><span class="stat-label">Settling target, set by human hearing</span></div>
+        <div class="stat"><span class="stat-value" data-count="3">0</span><span class="stat-label">Plant variants analyzed</span></div>
+      </div>
+      <p class="panel-note" style="margin-top: 30px;">Team project with Peter Mayer and Anna Sebastio.</p>
+    </section>
+
+    <!-- How the model works -->
+    <section class="section reveal">
+      <div class="section-heading">
+        <p class="eyebrow">The model</p>
+        <h2>From sound waves to a mass on a spring.</h2>
+      </div>
+      <div class="chip-row" data-tab-group>
+        <button class="chip is-active" data-tab="m-duct" type="button" aria-selected="true">1 · The duct</button>
+        <button class="chip" data-tab="m-msd" type="button" aria-selected="false">2 · The analogy</button>
+        <button class="chip" data-tab="m-tf" type="button" aria-selected="false">3 · The transfer function</button>
+        <button class="chip" data-tab="m-why" type="button" aria-selected="false">4 · Why 100 ms?</button>
+      </div>
+      <div class="tab-pane is-active" id="m-duct">
+        <p class="panel-note">We only consider plane waves. That holds below the duct's cut-on frequency, f = c / 2b. With a duct height b of 0.05 m, the model is valid up to 3,430 rad/s. The Helmholtz resonator adds "springiness" for a more realistic environment and is defined by its neck diameter, cavity volume and effective neck length.</p>
+      </div>
+      <div class="tab-pane" id="m-msd">
+        <ul class="readout">
+          <li>Mass <strong>Slug of air in the resonator neck, mₐ = 92.8 kg/m⁴</strong></li>
+          <li>Spring <strong>Compliance of the air cavity, Cₐ = 6.91 × 10⁻⁹ m³/Pa</strong></li>
+          <li>Damper <strong>Duct impedance + resonator resistance, rₐ = 42,226 Pa·s/m³</strong></li>
+          <li>Inputs <strong>Disturbance force F_D and control force F_C (the speaker)</strong></li>
+          <li>Goal <strong>Hold the mass still despite the disturbance</strong></li>
+        </ul>
+      </div>
+      <div class="tab-pane" id="m-tf">
+        <p class="panel-note">Writing the equation of motion and taking the Laplace transform gives a standard second-order plant:</p>
+        <p style="font-size: 1.4rem;">G<sub>p</sub>(s) = ω<sub>n</sub>² / (s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²) = 1250² / (s² + 455s + 1250²)</p>
+        <p class="panel-note">ω<sub>n</sub> = 1250 rad/s and ζ = 0.182, with poles at −227.5 ± 1229j: stable, but lightly damped, so disturbances near 1250 rad/s get amplified.</p>
+      </div>
+      <div class="tab-pane" id="m-why">
+        <p class="panel-note">Human hearing averages sound over roughly 100 ms. If the controller cancels a disturbance faster than that, you never perceive it, so we required a settling time under 0.1 s. We also capped overshoot at 5%: too much overshoot makes the cancellation itself audible as a "whooshing" or "pumping" sound, like pressure changes in your ear.</p>
+      </div>
+    </section>
+
+    <!-- Interactive: PID tuner -->
+    <section class="section dark-section reveal" id="tuner">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive · PID tuner</p>
+        <h2>Tune the controller yourself.</h2>
+        <p>A sudden step of noise hits the duct. Grey is what happens with no control; yellow is with your PID controller. The simulation runs live in your browser. Start from our design, then break it.</p>
+      </div>
+      <div class="panel">
+        <div class="chip-row" id="plant-chips">
+          <button class="chip is-active" type="button" data-plant="0">System 1 · base</button>
+          <button class="chip" type="button" data-plant="1">System 2 · double mass</button>
+          <button class="chip" type="button" data-plant="2">System 3 · double damping</button>
+        </div>
+        <div class="panel-layout">
+          <div class="panel-main">
+            <canvas class="chart" id="step-canvas" aria-label="Pressure response to a step disturbance, with and without control"></canvas>
+            <canvas class="chart" id="bode-canvas" style="margin-top: 14px;" aria-label="Bode magnitude plot of the disturbance response"></canvas>
+          </div>
+          <div class="panel-side">
+            <div class="control"><label for="kp"><span>K<sub>p</sub> proportional</span> <output id="kp-out"></output></label><input type="range" id="kp" min="0" max="40" step="0.5" value="15"></div>
+            <div class="control"><label for="ki"><span>K<sub>i</sub> integral</span> <output id="ki-out"></output></label><input type="range" id="ki" min="0" max="60000" step="500" value="20000"></div>
+            <div class="control"><label for="kd"><span>K<sub>d</sub> derivative</span> <output id="kd-out"></output></label><input type="range" id="kd" min="0" max="0.012" step="0.0001" value="0.0051"></div>
+            <div class="chip-row">
+              <button class="chip" type="button" id="gains-ours">Our design</button>
+              <button class="chip" type="button" id="gains-p">P only</button>
+              <button class="chip" type="button" id="gains-wild">Too aggressive</button>
+            </div>
+            <ul class="readout">
+              <li>Stable? <strong id="r-stable">–</strong></li>
+              <li>Peak pressure vs no control <strong id="r-peak">–</strong></li>
+              <li>Settling time (2%) <strong id="r-settle">–</strong></li>
+              <li>Pressure left after 30 ms <strong id="r-ss">–</strong></li>
+              <li>Amplifier check (≤ 130 V/Pa) <strong id="r-amp">–</strong></li>
+            </ul>
+            <p class="panel-note">Our gains came from pole placement: matching the closed-loop characteristic equation to a target with ζ ≈ 0.69 and ω<sub>n</sub> = 2500 rad/s. The amplifier check is K<sub>p</sub> + 1250·K<sub>d</sub> + K<sub>i</sub>/1250, which must stay near or under 130 V/Pa for a typical 8 Ω, 10 W speaker.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What each gain does -->
+    <section class="section reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Root locus takeaways</p>
+        <h2>What each gain does.</h2>
+      </div>
+      <div class="skill-list">
+        <div class="skill-item"><span>K<sub>i</sub></span><h3>Integral</h3><p>Adds a pole at zero and drives the steady error to zero. Push it too far and the branches swing toward the imaginary axis and the system rings. Stable for K<sub>i</sub> &lt; 1.01 × 10⁵.</p></div>
+        <div class="skill-item"><span>K<sub>p</sub></span><h3>Proportional</h3><p>Adds a zero. Poles first move left and the response gets faster, then they split into complex pairs. Needs K<sub>p</sub> &gt; 2.38.</p></div>
+        <div class="skill-item"><span>K<sub>d</sub></span><h3>Derivative</h3><p>Pulls the complex pair toward the real axis, adding damping and phase lead before resonance. Too much amplifies sensor noise. Needs K<sub>d</sub> &gt; 7.76 × 10⁻⁴.</p></div>
+      </div>
+    </section>
+
+    <section class="section about">
+      <div class="next-project">
+        <div>
+          <p class="eyebrow">Next project</p>
+          <h2 style="margin-bottom: 0;">Mission T.E.A.D.A.</h2>
+        </div>
+        <a class="button" href="teada.html">View project <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Favour Olajide</p>
+    <p>Active noise control · Systems Analysis and Controls</p>
+  </footer>
+
+  <script src="../js/project-common.js"></script>
+  <script src="../js/anc-duct.js"></script>
+</body>
+</html>

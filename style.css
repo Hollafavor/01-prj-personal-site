@@ -216,7 +216,7 @@ h3 {
 }
 
 .skill-item {
-	flex: 1 1 210px;
+	flex: 1 1 180px;
 	padding: 25px 0;
 	border-top: 1px solid var(--ink);
 }
@@ -298,6 +298,79 @@ h3 {
 	color: var(--ink);
 }
 
+/* Project filter buttons */
+.filter-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 28px;
+}
+
+.filter-button {
+	padding: 8px 16px;
+	color: var(--cream);
+	background-color: transparent;
+	border: 1px solid var(--cream);
+	font-family: Arial, sans-serif;
+	font-size: 0.8rem;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.filter-button:hover,
+.filter-button.is-active {
+	color: var(--ink);
+	background-color: var(--yellow);
+	border-color: var(--yellow);
+}
+
+/* Cards lift slightly when you hover over them. */
+.project-card {
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Hidden by the filter */
+.project-card.is-hidden {
+	display: none;
+}
+
+/* The drawing has a white background, so show all of it. */
+.project-card .card-img-light {
+	object-fit: contain;
+	background-color: #fff;
+}
+
+/* The third card has no picture and spans the full row. */
+.project-card-wide {
+	flex-basis: 100%;
+	min-height: 0;
+}
+
+.project-card-wide .project-card-content {
+	max-width: 760px;
+}
+
+.card-tags {
+	font-family: Arial, sans-serif;
+	font-size: 0.75rem;
+	font-weight: bold;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+.projects .project-card .card-tags {
+	color: var(--yellow);
+}
+
+.projects .project-card-light .card-tags {
+	color: var(--green);
+}
+
 .contact {
 	background-color: var(--cream);
 }
@@ -373,4 +446,12 @@ footer {
 	footer {
 		display: block;
 	}
+}
+
+/* Email address shown as text under the button */
+.contact-email {
+	margin-top: 14px;
+	color: var(--muted);
+	font-family: Arial, sans-serif;
+	font-size: 0.9rem;
 }

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Favour Olajide | Web Developer</title>
+  <title>Favour Olajide | Aerospace Engineering</title>
+  <meta name="description" content="Portfolio of Favour Olajide, aerospace engineering student at Illinois Tech: spacecraft design, aircraft design and control systems projects.">
   <link rel="stylesheet" href="style.css">
   <!-- Font Awesome provides the icons used in the skills section. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -24,13 +25,13 @@
     <!-- Hero section: the first thing visitors see. -->
     <section class="hero" id="home">
       <div class="hero-text">
-        <p class="eyebrow">Web development student</p>
-        <h1>Building thoughtful websites, one project at a time.</h1>
-        <p class="intro">Hi, I’m <strong>Favour Olajide</strong>. I’m learning how to turn ideas into clear, friendly, and useful websites.</p>
+        <p class="eyebrow">Aerospace engineering · Illinois Tech</p>
+        <h1>Engineering things that fly, orbit and perform.</h1>
+        <p class="intro">Hi, I’m <strong>Favour Olajide</strong>, an aerospace engineering student. I design and analyze vehicles from first sizing to simulation, with a focus on structures, flight dynamics and control.</p>
         <a class="button" href="#projects">See my projects <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-image">
-        <img src="img/hero-bg.jpg" alt="A desk with a laptop ready for web development">
+        <img src="img/projects/teada-spacecraft.jpg" alt="3D model of the T.E.A.D.A. Mars relay spacecraft with solar arrays and dish antennas">
       </div>
     </section>
 
@@ -38,13 +39,13 @@
     <section class="about section" id="about">
       <div class="section-heading">
         <p class="eyebrow">A little about me</p>
-        <h2>Curious, practical, and always learning.</h2>
+        <h2>Curious about every corner of aerospace.</h2>
       </div>
       <div class="about-content">
         <img class="profile-picture" src="img/me.JPEG" alt="Portrait of Favour Olajide">
         <div>
-          <p>I’m currently studying web development and enjoying the process of learning by making real things. Each project helps me understand HTML, CSS, design, and problem-solving a little better.</p>
-          <p>When I’m away from my laptop, I enjoy exploring new ideas, listening to music, and finding inspiration in the world around me.</p>
+          <p>I study aerospace engineering at Illinois Tech, where I’ve worked on team projects ranging from a Mars communications spacecraft to an agricultural aircraft and an active noise control system.</p>
+          <p>I’m fascinated by space exploration, and I’m open to any aerospace engineering field where I can keep growing my engineering knowledge and skills, from aerodynamics and structures to flight dynamics and control.</p>
           <a class="text-link" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -53,14 +54,15 @@
     <!-- Skills section: add or remove skills as you learn more. -->
     <section class="skills section" id="skills">
       <div class="section-heading">
-        <p class="eyebrow">What I’m learning</p>
-        <h2>Tools in my growing toolkit.</h2>
+        <p class="eyebrow">What I work with</p>
+        <h2>Tools and methods from my projects.</h2>
       </div>
       <div class="skill-list">
-        <div class="skill-item"><span>01</span><i class="fa-solid fa-code skill-icon" aria-hidden="true"></i><h3>HTML</h3><p>Building the structure of accessible web pages.</p></div>
-        <div class="skill-item"><span>02</span><i class="fa-solid fa-palette skill-icon" aria-hidden="true"></i><h3>CSS</h3><p>Creating layouts, colors, and responsive designs.</p></div>
-        <div class="skill-item"><span>03</span><i class="fa-solid fa-lightbulb skill-icon" aria-hidden="true"></i><h3>Design</h3><p>Making pages clear, welcoming, and easy to use.</p></div>
-        <div class="skill-item"><span>04</span><i class="fa-solid fa-puzzle-piece skill-icon" aria-hidden="true"></i><h3>Problem solving</h3><p>Breaking big challenges into smaller steps.</p></div>
+        <div class="skill-item"><span>01</span><i class="fa-solid fa-plane skill-icon" aria-hidden="true"></i><h3>MATLAB &amp; Simulink</h3><p>6-DOF flight simulation, PID autopilots and control system analysis.</p></div>
+        <div class="skill-item"><span>02</span><i class="fa-solid fa-satellite skill-icon" aria-hidden="true"></i><h3>Ansys STK</h3><p>Modeling orbits, constellations, coverage and eclipse times for mission design.</p></div>
+        <div class="skill-item"><span>03</span><i class="fa-solid fa-ruler-combined skill-icon" aria-hidden="true"></i><h3>Structures &amp; aero</h3><p>V-n diagrams, load limits, sizing and XFLR5 aerodynamic models.</p></div>
+        <div class="skill-item"><span>04</span><i class="fa-solid fa-wave-square skill-icon" aria-hidden="true"></i><h3>Control systems</h3><p>Pole placement, root locus and Bode analysis for PID design.</p></div>
+        <div class="skill-item"><span>05</span><i class="fa-solid fa-sitemap skill-icon" aria-hidden="true"></i><h3>Systems engineering</h3><p>Requirements, trade studies, link budgets and risk assessment.</p></div>
       </div>
     </section>
 
@@ -69,41 +71,65 @@
       <div class="section-heading projects-heading">
         <p class="eyebrow">Selected work</p>
         <h2>Projects I’m proud of.</h2>
-        <p>New projects will appear here as I build and learn.</p>
+        <p>Aerospace engineering projects from Illinois Tech. Each one has its own page with interactive tools you can play with.</p>
       </div>
+
+      <!-- Filter buttons: js/projects-filter.js shows only matching cards. -->
+      <div class="filter-row" role="group" aria-label="Filter projects">
+        <button class="filter-button is-active" type="button" data-filter="all">All</button>
+        <button class="filter-button" type="button" data-filter="space">Spacecraft</button>
+        <button class="filter-button" type="button" data-filter="aircraft">Aircraft</button>
+        <button class="filter-button" type="button" data-filter="controls">Controls</button>
+      </div>
+
       <div class="project-list">
-        <article class="project-card">
-          <img src="img/laptop.jpg" alt="Laptop on a desk">
+        <article class="project-card" data-category="space">
+          <img src="img/projects/teada-spacecraft.jpg" alt="3D model of the T.E.A.D.A. spacecraft">
           <div class="project-card-content">
-            <p class="project-number">Project 01</p>
-            <h3>Project title</h3>
-            <p>A short description of what you made and what you learned while making it.</p>
-            <a class="text-link" href="#contact">View project <span aria-hidden="true">↗</span></a>
+            <p class="project-number">Project 01 · Spacecraft design</p>
+            <h3>Mission T.E.A.D.A.</h3>
+            <p>A Mars relay and space weather spacecraft. A heliocentric relay routes signals around the Sun during solar conjunction. I ran the STK orbit modeling.</p>
+            <p class="card-tags">STK · Orbits · Link budgets</p>
+            <a class="text-link" href="projects/teada.html">View project <span aria-hidden="true">↗</span></a>
           </div>
         </article>
-        <article class="project-card project-card-light">
+        <article class="project-card project-card-light" data-category="aircraft">
+          <img class="card-img-light" src="img/projects/fieldmaster-drawing.jpg" alt="Three-view drawing of the Field Master crop duster">
           <div class="project-card-content">
-            <p class="project-number">Project 02</p>
-            <h3>Another project</h3>
-            <p>Share the problem you solved, the tools you used, and one interesting detail.</p>
-            <a class="text-link" href="#contact">View project <span aria-hidden="true">↗</span></a>
+            <p class="project-number">Project 02 · Aircraft design</p>
+            <h3>Field Master crop duster</h3>
+            <p>An agricultural aircraft taken from conceptual sizing to a 6-DOF Simulink flight simulation. I was the structures lead and built the V-n diagram.</p>
+            <p class="card-tags">Simulink · XFLR5 · Structures</p>
+            <a class="text-link" href="projects/field-master.html">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project-card project-card-wide" data-category="controls">
+          <div class="project-card-content">
+            <p class="project-number">Project 03 · Controls</p>
+            <h3>Active noise control in a duct</h3>
+            <p>A duct with a Helmholtz resonator, modeled as a mass-spring-damper, with a PID controller that cancels noise in under 100 ms. Tune the controller yourself on the project page.</p>
+            <p class="card-tags">PID · Pole placement · Bode</p>
+            <a class="text-link" href="projects/anc-duct.html">View project <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Contact section: replace the email address with your own. -->
+    <!-- Contact section -->
     <section class="contact section" id="contact">
-      <p class="eyebrow">Have a question?</p>
-      <h2>Let’s make something useful.</h2>
-      <p>I’m always happy to talk about web development, creative ideas, or future projects.</p>
-      <a class="button button-dark" href="mailto:hello@example.com">Say hello <span aria-hidden="true">↗</span></a>
+      <p class="eyebrow">Get in touch</p>
+      <h2>Let’s talk engineering.</h2>
+      <p>I’m open to internships, research and engineering opportunities, in any area of aerospace. I’m always happy to talk about projects too.</p>
+      <a class="button button-dark" href="mailto:hollafavor@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+      <p class="contact-email">hollafavor@gmail.com</p>
     </section>
   </main>
 
   <footer>
     <p>© 2026 Favour Olajide</p>
-    <p>Learning in public, one page at a time.</p>
+    <p>Aerospace engineering · Illinois Tech</p>
   </footer>
+
+  <script src="js/projects-filter.js"></script>
 </body>
 </html>

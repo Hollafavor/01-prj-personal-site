@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission T.E.A.D.A. | Favour Olajide</title>
+  <meta name="description" content="A Mars-orbiting relay and space weather spacecraft designed for MMAE 412 Spacecraft Design at Illinois Tech.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="../index.html#home">FO<span>.</span></a>
+    <nav>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Project introduction -->
+    <section class="project-hero">
+      <a class="text-link back-link" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <p class="eyebrow">MMAE 412 · Spacecraft Design · Spring 2026</p>
+      <h1>Mission T.E.A.D.A.: keeping Earth and Mars talking.</h1>
+      <p class="intro">A Mars-orbiting spacecraft that relays communications between Earth and crews on Mars while monitoring space weather. The hard part was solar conjunction: when the Sun sits between Earth and Mars, a direct link goes dark for up to two weeks. Our answer was a relay network that routes around the Sun.</p>
+      <ul class="tag-row">
+        <li>Ansys STK</li>
+        <li>Orbital mechanics</li>
+        <li>RF link budgets</li>
+        <li>Subsystem design</li>
+        <li>Trade studies</li>
+      </ul>
+    </section>
+
+    <img class="feature-image zoomable" src="../img/projects/teada-spacecraft.jpg" alt="3D model of the St. James spacecraft with two solar array wings and dish antennas">
+
+    <!-- Key numbers -->
+    <section class="section">
+      <div class="stat-row">
+        <div class="stat"><span class="stat-value" data-count="4586" data-suffix=" m/s">0</span><span class="stat-label">Hohmann transfer ΔV to Mars</span></div>
+        <div class="stat"><span class="stat-value" data-count="260" data-suffix=" days">0</span><span class="stat-label">Earth-to-Mars transfer time</span></div>
+        <div class="stat"><span class="stat-value" data-count="1388" data-suffix=" kg">0</span><span class="stat-label">Spacecraft dry mass</span></div>
+        <div class="stat"><span class="stat-value" data-count="5">0</span><span class="stat-label">RF links in the relay network</span></div>
+      </div>
+    </section>
+
+    <!-- My role -->
+    <section class="section about reveal">
+      <div class="section-heading">
+        <p class="eyebrow">My role</p>
+        <h2>STK operations on a six-person team.</h2>
+      </div>
+      <div class="role-box">
+        <div>
+          <p class="panel-note">I ran the Ansys STK side of the mission with Ty Garrison. STK is where the mission architecture took shape: our first model had only the Mars spacecraft and two ground stations, and it showed the blackouts we had to solve.</p>
+          <ul>
+            <li>Modeled the constellation, orbits and ground stations in STK</li>
+            <li>Used the model to find blackout periods, which led to adding the Jome GEO relay and then the Hormuz heliocentric relay</li>
+            <li>Pulled eclipse times and solar flux from STK to size the power system</li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Team “Tech Yah!”</p>
+          <ul>
+            <li>Alan Golubitsky: trade studies and EPS</li>
+            <li>Alexander Reyes: propulsion and structures</li>
+            <li>Devansh Patel: launch calculations and thermal</li>
+            <li>Evelina Cojocaru Visinschi: science objectives and ADCS</li>
+            <li>Favour Olajide: STK operations</li>
+            <li>Ty Garrison: STK operations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 1: conjunction simulator -->
+    <section class="section dark-section reveal" id="conjunction">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive · Solar conjunction</p>
+        <h2>Watch the Sun cut the link, then route around it.</h2>
+        <p>Earth, Mars and the Hormuz relay orbit the Sun. Press play or drag the timeline. When the Sun gets between Earth and Mars, the direct link fails. Hormuz trails Mars by about 90°, so it can still see both planets.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-layout">
+          <div class="panel-main">
+            <canvas class="chart space" id="orbit-canvas" aria-label="Animated top-down view of Earth, Mars and the Hormuz relay orbiting the Sun"></canvas>
+          </div>
+          <div class="panel-side">
+            <div class="chip-row">
+              <button class="chip is-active" id="orbit-play" type="button">Pause</button>
+              <button class="chip" id="orbit-jump" type="button">Jump to next conjunction</button>
+            </div>
+            <div class="control">
+              <label for="orbit-day">Mission day <output id="orbit-day-out">0</output></label>
+              <input type="range" id="orbit-day" min="0" max="1826" step="1" value="0">
+            </div>
+            <div class="control">
+              <label for="orbit-offset">Hormuz lag behind Mars <output id="orbit-offset-out">90°</output></label>
+              <input type="range" id="orbit-offset" min="0" max="180" step="5" value="90">
+            </div>
+            <ul class="readout">
+              <li>Direct Earth ↔ Mars <strong><span class="status" id="direct-status">Open</span></strong></li>
+              <li>Relay via Hormuz <strong><span class="status" id="relay-status">Open</span></strong></li>
+              <li>Sun–Earth–Mars angle <strong id="sep-angle">–</strong></li>
+              <li>Blackout days in 5 yrs, direct only <strong id="days-direct">–</strong></li>
+              <li>Blackout days in 5 yrs, with Hormuz <strong id="days-relay">–</strong></li>
+            </ul>
+            <p class="panel-note">Simplified model: circular orbits, and a link counts as blocked when it passes within about 2° of the Sun. Drag the Hormuz lag all the way to 0° (riding with Mars) or 180° (opposite Mars, behind the Sun) and the blackouts come back.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STK image -->
+    <section class="section reveal">
+      <div class="section-heading">
+        <p class="eyebrow">From the STK model</p>
+        <h2>The real architecture.</h2>
+      </div>
+      <div class="tab-images">
+        <figure>
+          <img class="zoomable" src="../img/projects/teada-stk-architecture.jpg" alt="STK view of Earth, Mars and Hormuz orbits around the Sun with link cones">
+          <figcaption>Final mission architecture in Ansys STK: Earth (blue), Mars (red) and the Hormuz relay orbit (green). Click to enlarge.</figcaption>
+        </figure>
+      </div>
+      <ul class="readout" style="margin-top: 28px;">
+        <li>Earth ground station <strong>Southeastern Pennsylvania</strong></li>
+        <li>Jome: GEO relay at 35,795 km <strong>Removes Earth-rotation blackouts</strong></li>
+        <li>St. James: Mars orbit at 16,999 km, ~24.6 h period <strong>Science payload + relay</strong></li>
+        <li>Hormuz: heliocentric, ~90° behind Mars <strong>Conjunction bypass</strong></li>
+        <li>Launch vehicle <strong>Falcon Heavy, Cape Canaveral</strong></li>
+      </ul>
+    </section>
+
+    <!-- Interactive 2: link budget -->
+    <section class="section about reveal" id="links">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive · Link budget</p>
+        <h2>Every link closes, some barely.</h2>
+        <p class="panel-note">Margin is how many dB of signal are left over after the required Eb/N₀ of 8.5 dB (QPSK, rate ½ turbo code, BER 10⁻⁶, plus implementation and reserve margins). Click a bar to see that link's numbers.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-layout">
+          <div class="panel-main">
+            <canvas class="chart" id="link-canvas" aria-label="Bar chart of link margins for the five links, uplink and downlink"></canvas>
+          </div>
+          <div class="panel-side">
+            <h3 id="link-title">Link 4 · Hormuz → St. James</h3>
+            <ul class="readout" id="link-details"></ul>
+            <div class="control" style="margin-top: 18px;">
+              <label for="hormuz-power">Hormuz transmit power <output id="hormuz-power-out">50 W</output></label>
+              <input type="range" id="hormuz-power" min="25" max="200" step="5" value="50">
+            </div>
+            <p class="panel-note">Our report flagged Link 4's downlink: at its worst range (337.5 million km) the margin drops to +0.6 dB. Doubling Hormuz's power to 100 W adds 3 dB. Drag the slider to see how it changes Hormuz's links.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3: payload trade study -->
+    <section class="section reveal" id="trade">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive · Payload trade study</p>
+        <h2>Change what matters and see the ranking move.</h2>
+        <p class="panel-note">We scored four space weather instruments from 1 to 5 on each criterion, then weighted the scores, favoring flight heritage. All four made the final payload because each measures something different, and the scores set their priority. Drag the sliders to try your own weights (they're rescaled to add up to 100%).</p>
+      </div>
+      <div class="panel">
+        <div class="panel-layout">
+          <div class="panel-side">
+            <div class="control"><label for="w-trl">TRL / flight heritage <output id="w-trl-out"></output></label><input type="range" id="w-trl" min="0" max="100" value="35"></div>
+            <div class="control"><label for="w-perf">Science performance <output id="w-perf-out"></output></label><input type="range" id="w-perf" min="0" max="100" value="30"></div>
+            <div class="control"><label for="w-swap">Size, weight and power <output id="w-swap-out"></output></label><input type="range" id="w-swap" min="0" max="100" value="20"></div>
+            <div class="control"><label for="w-cost">Cost and integration <output id="w-cost-out"></output></label><input type="range" id="w-cost" min="0" max="100" value="15"></div>
+            <button class="chip" id="trade-reset" type="button">Reset to our weights</button>
+          </div>
+          <div class="panel-main">
+            <ul class="bar-list" id="trade-bars"></ul>
+            <div class="table-wrap"><table class="data-table">
+              <thead><tr><th>Instrument</th><th>Measures</th><th>TRL</th><th>Perf.</th><th>SWaP</th><th>Cost</th></tr></thead>
+              <tbody id="trade-table"></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4: mass budget -->
+    <section class="section dark-section reveal" id="mass">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive · Mass and propulsion</p>
+        <h2>Where 1,388 kg goes.</h2>
+        <p>Dry mass by subsystem, scaled from the DMSP-5D-3 spacecraft. Pick a propulsion type to see how much propellant it needs for the 0.29–0.30 km/s onboard ΔV budget.</p>
+      </div>
+      <div class="panel">
+        <div class="chip-row" id="prop-chips"></div>
+        <div class="panel-layout">
+          <div class="panel-main">
+            <canvas class="chart" id="mass-canvas" aria-label="Stacked bar of spacecraft mass by subsystem plus propellant"></canvas>
+          </div>
+          <div class="panel-side">
+            <ul class="readout" id="mass-readout"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subsystems summary -->
+    <section class="section reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Subsystems at a glance</p>
+        <h2>How the spacecraft works.</h2>
+      </div>
+      <div class="chip-row" data-tab-group>
+        <button class="chip is-active" data-tab="sub-eps" type="button" aria-selected="true">Power</button>
+        <button class="chip" data-tab="sub-adcs" type="button" aria-selected="false">Attitude control</button>
+        <button class="chip" data-tab="sub-comm" type="button" aria-selected="false">Comms</button>
+        <button class="chip" data-tab="sub-thermal" type="button" aria-selected="false">Thermal</button>
+        <button class="chip" data-tab="sub-struct" type="button" aria-selected="false">Structure</button>
+      </div>
+      <div class="tab-pane is-active" id="sub-eps">
+        <ul class="readout">
+          <li>Power required <strong>1,800 W (incl. 300 W margin)</strong></li>
+          <li>Biggest load <strong>Payload, 900 W</strong></li>
+          <li>Eclipse per orbit (from STK) <strong>3,700 s</strong></li>
+          <li>Solar flux at Mars (from STK) <strong>491.93 W/m²</strong></li>
+          <li>Solar array output needed in daylight <strong>2,236 W</strong></li>
+        </ul>
+      </div>
+      <div class="tab-pane" id="sub-adcs">
+        <ul class="readout">
+          <li>Control approach <strong>Three-axis, zero-momentum</strong></li>
+          <li>Actuators <strong>Reaction wheels + magnetorquers for desaturation</strong></li>
+          <li>Sensors <strong>Star tracker + Sun sensors</strong></li>
+          <li>Pointing in science mode <strong>0.1°–1° control, 0.01°–0.1° knowledge</strong></li>
+          <li>Largest disturbance <strong>Solar radiation pressure</strong></li>
+        </ul>
+      </div>
+      <div class="tab-pane" id="sub-comm">
+        <ul class="readout">
+          <li>Deep-space links <strong>Ka-band, 32/34 GHz, 3.0 m dish</strong></li>
+          <li>Link to the Mars crew <strong>X-band, 7.19/8.42 GHz, 1.2 m dish</strong></li>
+          <li>Modulation and coding <strong>QPSK, rate ½ turbo</strong></li>
+          <li>Onboard storage <strong>64 GB solid-state recorder</strong></li>
+          <li>TT&amp;C mass and peak power <strong>&lt; 78.3 kg, ~466 W</strong></li>
+        </ul>
+      </div>
+      <div class="tab-pane" id="sub-thermal">
+        <ul class="readout">
+          <li>Design <strong>Mostly passive, with heaters</strong></li>
+          <li>Radiator area <strong>~0.28 m²</strong></li>
+          <li>Cold-case radiator temperature <strong>221 K (−52 °C)</strong></li>
+          <li>Heater power <strong>~40 W</strong></li>
+          <li>Design driver <strong>The cold case</strong></li>
+        </ul>
+      </div>
+      <div class="tab-pane" id="sub-struct">
+        <div class="tab-images">
+          <figure>
+            <img class="zoomable" src="../img/projects/teada-structure-sizing.jpg" alt="Simplified structural model: cylindrical bus with two rectangular solar panels and dimensions">
+            <figcaption>Simplified model used to size members and calculate moments of inertia.</figcaption>
+          </figure>
+          <ul class="readout" style="flex: 1 1 280px;">
+            <li>Construction <strong>Semi-monocoque bus, central thrust tube</strong></li>
+            <li>Launch loads <strong>±3.5 g axial, ±1.5 g lateral</strong></li>
+            <li>Main material <strong>Aluminum 6061-T6</strong></li>
+            <li>Verification plan <strong>Static, vibration, modal, TVAC, acoustic, shock</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about">
+      <div class="next-project">
+        <div>
+          <p class="eyebrow">Next project</p>
+          <h2 style="margin-bottom: 0;">Field Master crop duster</h2>
+        </div>
+        <a class="button" href="field-master.html">View project <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Favour Olajide</p>
+    <p>Mission T.E.A.D.A. · Illinois Tech MMAE 412</p>
+  </footer>
+
+  <script src="../js/project-common.js"></script>
+  <script src="../js/teada.js"></script>
+</body>
+</html>
