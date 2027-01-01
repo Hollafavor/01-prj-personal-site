@@ -447,11 +447,3 @@ footer {
 		display: block;
 	}
 }
-
-/* Email address shown as text under the button */
-.contact-email {
-	margin-top: 14px;
-	color: var(--muted);
-	font-family: Arial, sans-serif;
-	font-size: 0.9rem;
-}
